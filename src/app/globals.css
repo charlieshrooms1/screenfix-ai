@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3efe6;
+  --paper-2: #e7e0d1;
+  --ink: #161c19;
+  --ink-soft: #3e4742;
+  --muted: #6b746e;
+  --line: #cfc6b6;
+  --copper: #c4622d;
+  --copper-dark: #9a4a22;
+  --teal: #1b6b62;
+  --teal-deep: #0e3d38;
+  --danger: #8f2d2d;
+  --ok: #2f6b45;
+  --warn: #a67c2a;
+  --shadow: 0 18px 50px rgba(22, 28, 25, 0.08);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-copper: var(--copper);
+  --color-copper-dark: var(--copper-dark);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-plex);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-plex-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-plex), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  min-height: 100%;
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: var(--font-newsreader), Newsreader, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.grid-bg {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(22, 28, 25, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 28, 25, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover {
+  background: var(--teal-deep);
+}
+.btn-copper {
+  background: var(--copper);
+  color: #fff8f3;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover {
+  background: var(--paper-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+.card {
+  background: rgba(255, 252, 246, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fffcf6;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  color: var(--ink);
+  outline: none;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(27, 107, 98, 0.15);
+}
+
+a {
+  color: inherit;
+}
