@@ -131,8 +131,8 @@ export async function registerLocal(email: string, password: string) {
 export async function loginLocal(email: string, password: string) {
   const user = await getUserByEmail(email);
   if (!user) throw new Error("Invalid email or password.");
-  if (user.passwordHash === "supabase") {
-    throw new Error("This account uses hosted auth. Sign in with the original provider.");
+  if (user.passwordHash === "supabase" || user.passwordHash.startsWith("sso:")) {
+    throw new Error("This account uses Google or hosted auth. Continue with Google instead.");
   }
   const ok = await verifyPassword(password, user.passwordHash);
   if (!ok) throw new Error("Invalid email or password.");
@@ -204,3 +204,17 @@ export async function requireSession() {
   }
   return session;
 }
+
+export async function loginWithGoogle(profile: { email: string; name?: string; sub: string }) {
+  const email = profile.email.toLowerCase().trim();
+  if (!email.includes("@")) throw new Error("Google did not return an email.");
+  let user = await getUserByEmail(email);
+  if (!user) {
+    user = newUser(email, "sso:google", `google:${profile.sub}`);
+    if (profile.name) user.displayName = profile.name.split(" ")[0] || profile.name;
+    await upsertUser(user);
+  }
+  await setCookie(user.id, user.email);
+  return toSession(user);
+}
+

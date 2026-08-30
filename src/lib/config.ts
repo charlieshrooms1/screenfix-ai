@@ -81,6 +81,9 @@ export function hasStripe() {
 export function hasSupabase() {
   return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY);
 }
+export function hasGoogle() {
+  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
 export function hasResend() {
   return Boolean(process.env.RESEND_API_KEY);
 }

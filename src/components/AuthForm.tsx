@@ -12,6 +12,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = params.get("next") || "/app";
+  const oauthError = params.get("error");
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -38,10 +39,17 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <h1 className="mt-4 text-3xl">{mode === "login" ? "Sign in" : "Create an account"}</h1>
       <p className="mt-2 text-sm text-ink-soft">
         {mode === "signup"
-          ? "Email and password. If Supabase env vars are set we use them; otherwise a signed cookie on this machine."
-          : "Use the email you registered with."}
+          ? "Continue with Google, or use email and a password."
+          : "Use Google, or the email you registered with."}
       </p>
-      <label className="mt-6 block text-sm">
+      <a
+        href={`/api/auth/google?next=${encodeURIComponent(next)}`}
+        className="btn btn-ghost mt-6 flex w-full items-center justify-center gap-2"
+      >
+        Continue with Google
+      </a>
+      <p className="mt-5 text-center text-xs uppercase tracking-widest text-muted">or</p>
+      <label className="mt-4 block text-sm">
         Email
         <input className="mt-1" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
@@ -56,7 +64,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           onChange={(e) => setPassword(e.target.value)}
         />
       </label>
-      {error && <p className="mt-4 text-sm text-danger">{error}</p>}
+      {(error || oauthError) && (
+        <p className="mt-4 text-sm text-danger">{error || oauthError}</p>
+      )}
       <button className="btn btn-primary mt-6 w-full" disabled={busy}>
         {busy ? "Working…" : mode === "login" ? "Sign in" : "Create account"}
       </button>
