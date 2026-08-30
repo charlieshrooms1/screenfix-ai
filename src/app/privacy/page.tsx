@@ -16,15 +16,13 @@ export default function PrivacyPage() {
             problem. We use that media to produce numbered repair steps.
           </p>
           <p>
-            <strong className="text-ink">What we store.</strong> Your email, hashed password (or a
-            Supabase user id), credit balance, and the cases you choose to save. Unsaved uploads expire
+            <strong className="text-ink">What we store.</strong> Your email, a password hash or Google account id, credit balance, and the cases you choose to save. Unsaved uploads expire
             about an hour after diagnosis and are deleted from local disk or the configured R2 bucket.
           </p>
           <p>
             <strong className="text-ink">What we send to models.</strong> When a vision API key is
             configured, image frames and your optional question are sent to OpenAI or Anthropic to
-            produce a diagnosis. Please don’t upload screenshots that show passwords, payment cards, or ID documents.
-            If one slips through, we skip the diagnosis and delete the file.
+            produce a diagnosis. If a screenshot is clearly a login or checkout screen, crop it first. We skip the diagnosis and delete the file if something sensitive still slips through.
           </p>
           <p>
             <strong className="text-ink">Payments.</strong> Card details are handled by Stripe. We store

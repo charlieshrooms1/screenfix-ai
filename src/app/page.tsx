@@ -121,8 +121,7 @@ export default function HomePage() {
             <div className="card p-5">
               <h3 className="text-xl">Your uploads</h3>
               <p className="mt-2 text-sm text-ink-soft">
-                We use the screenshot to write the steps, then delete it unless you save the case. Skip
-                anything with a password or card on screen.
+                We use the screenshot to write the steps, then delete it unless you save the case. Crop the shot if it shows a login or checkout screen.
               </p>
             </div>
           </div>

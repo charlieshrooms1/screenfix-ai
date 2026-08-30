@@ -112,7 +112,7 @@ export function DiagnoseForm({
         {busy === "upload" ? "Uploading…" : busy === "diagnose" ? "Reading the screen…" : "Run diagnosis"}
       </button>
       <p className="mt-3 text-xs text-muted">
-        Uploads expire after diagnosis unless you click Save. Do not include passwords, cards, or IDs.
+        Uploads expire after diagnosis unless you click Save. Crop the shot if it shows a login or checkout screen.
       </p>
     </form>
   );
