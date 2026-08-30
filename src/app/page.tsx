@@ -89,7 +89,7 @@ export default function HomePage() {
                 <li key={p.id} className="flex items-baseline justify-between border-b border-line pb-3">
                   <span>
                     <span className="font-medium">{p.name}</span>
-                    <span className="ml-2 text-sm text-muted">{p.credits} diagnosis{p.credits === 1 ? "" : "es"}</span>
+                    <span className="ml-2 text-sm text-muted">{p.credits === 1 ? "1 diagnosis" : `${p.credits} diagnoses`}</span>
                   </span>
                   <span className="mono text-sm">
                     {p.price}
@@ -119,10 +119,10 @@ export default function HomePage() {
               </p>
             </div>
             <div className="card p-5">
-              <h3 className="text-xl">Your pixels</h3>
+              <h3 className="text-xl">Your uploads</h3>
               <p className="mt-2 text-sm text-ink-soft">
-                We look for passwords, SSNs, cards, and government IDs. Uploads auto-delete unless you save
-                the case.
+                We use the screenshot to write the steps, then delete it unless you save the case. Skip
+                anything with a password or card on screen.
               </p>
             </div>
           </div>

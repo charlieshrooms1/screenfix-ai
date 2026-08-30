@@ -23,8 +23,8 @@ export default function PrivacyPage() {
           <p>
             <strong className="text-ink">What we send to models.</strong> When a vision API key is
             configured, image frames and your optional question are sent to OpenAI or Anthropic to
-            produce a diagnosis. Do not upload secrets. We scan for passwords, SSNs, payment cards, and
-            government IDs and refuse or redact those cases.
+            produce a diagnosis. Please don’t upload screenshots that show passwords, payment cards, or ID documents.
+            If one slips through, we skip the diagnosis and delete the file.
           </p>
           <p>
             <strong className="text-ink">Payments.</strong> Card details are handled by Stripe. We store
