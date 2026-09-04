@@ -21,13 +21,41 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://screenfix.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "ScreenFix — Show me what broke.",
     template: "%s · ScreenFix",
   },
   description:
     "Upload a screenshot or short screen recording of a computer problem. Get numbered repair steps with marked-up frames.",
+  applicationName: "ScreenFix",
+  keywords: [
+    "screenshot tech support",
+    "Windows troubleshooting",
+    "screen recording repair steps",
+    "visual IT help",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: "ScreenFix",
+    title: "ScreenFix — Show me what broke.",
+    description:
+      "Upload a screenshot or short screen recording. Get numbered repair steps with boxes on the frame.",
+    images: [{ url: "/mark.svg", width: 64, height: 64, alt: "ScreenFix" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "ScreenFix — Show me what broke.",
+    description:
+      "Upload a screenshot or short screen recording. Get numbered repair steps with boxes on the frame.",
+    images: ["/mark.svg"],
+  },
+  alternates: { canonical: siteUrl },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
