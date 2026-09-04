@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm text-muted">Last updated 29 August 2026.</p>
         <div className="mt-8 space-y-4 text-ink-soft">
           <p>
-            ScreenFix AI is a diagnostic tool. You upload screenshots or short recordings of a computer
+            ScreenFix is a diagnostic tool. You upload screenshots or short recordings of a computer
             problem. We use that media to produce numbered repair steps.
           </p>
           <p>

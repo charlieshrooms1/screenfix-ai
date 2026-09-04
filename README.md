@@ -1,8 +1,8 @@
-# ScreenFix AI
+# ScreenFix
 
 **Show me what broke.**
 
-Upload a screenshot or a short screen recording of a Windows, website, or software problem. ScreenFix AI returns numbered repair steps with boxes drawn on the frames.
+Upload a screenshot or a short screen recording of a Windows, website, or software problem. ScreenFix returns numbered repair steps with boxes drawn on the frames.
 
 This repo is a complete Next.js app. It runs locally with zero API keys (demo auth + seeded examples). Live vision, Stripe billing, Supabase auth, Resend mail, and R2 storage activate when the matching environment variables are set.
 

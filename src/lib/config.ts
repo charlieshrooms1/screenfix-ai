@@ -1,6 +1,6 @@
 import path from "path";
 
-export const APP_NAME = "ScreenFix AI";
+export const APP_NAME = "ScreenFix";
 export const APP_TAGLINE = "Show me what broke.";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 

@@ -39,7 +39,7 @@ const DiagnosisSchema = z.object({
   summary: z.string().optional(),
 });
 
-const SYSTEM = `You are ScreenFix AI, a careful computer-repair assistant.
+const SYSTEM = `You are ScreenFix, a careful computer-repair assistant.
 Someone will show you a screenshot or frames from a short screen recording of a Windows, website, or software problem.
 
 Return ONLY valid JSON matching this shape:
@@ -169,7 +169,7 @@ export async function followUpChat(
   history: { role: "user" | "assistant"; content: string }[],
   message: string,
 ) {
-  const context = `You are ScreenFix AI continuing a repair case.
+  const context = `You are ScreenFix continuing a repair case.
 Title: ${diagnosis.title}
 Cause: ${diagnosis.likelyCause}
 Steps: ${diagnosis.steps.map((s) => `${s.n}. ${s.title}: ${s.instruction}`).join("\n")}

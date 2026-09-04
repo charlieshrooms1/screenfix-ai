@@ -21,7 +21,7 @@ export default function HomePage() {
             Show me what <em className="italic text-copper">broke.</em>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-soft">
-            Upload a screenshot or a short screen recording. ScreenFix AI returns numbered repair
+            Upload a screenshot or a short screen recording. ScreenFix returns numbered repair
             steps with marked-up frames — for Windows, websites, and stubborn installers.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

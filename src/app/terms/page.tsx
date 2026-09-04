@@ -12,7 +12,7 @@ export default function TermsPage() {
         <p className="mt-2 text-sm text-muted">Last updated 29 August 2026.</p>
         <div className="mt-8 space-y-4 text-ink-soft">
           <p>
-            ScreenFix AI provides suggested repair steps from screenshots and short recordings. It is
+            ScreenFix provides suggested repair steps from screenshots and short recordings. It is
             not a human technician, not legal advice, and not a warranty that following a step will fix
             your machine.
           </p>

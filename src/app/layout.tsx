@@ -23,8 +23,8 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "ScreenFix AI — Show me what broke.",
-    template: "%s · ScreenFix AI",
+    default: "ScreenFix — Show me what broke.",
+    template: "%s · ScreenFix",
   },
   description:
     "Upload a screenshot or short screen recording of a computer problem. Get numbered repair steps with marked-up frames.",

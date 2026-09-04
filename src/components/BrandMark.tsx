@@ -8,7 +8,7 @@ export function BrandMark({ className = "" }: { className?: string }) {
         <text x="7.2" y="9.1" fontSize="3.4" fill="#c4622d" fontFamily="ui-monospace, monospace">1</text>
         <rect x="7" y="16" width="8" height="1.4" rx="0.7" fill="#f3efe6" />
       </svg>
-      <span className="font-semibold tracking-tight">ScreenFix AI</span>
+      <span className="font-semibold tracking-tight">ScreenFix</span>
     </span>
   );
 }
