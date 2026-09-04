@@ -15,8 +15,8 @@ export default async function PricingPage() {
         <p className="chip">Metered diagnoses</p>
         <h1 className="mt-4 text-5xl">Pricing</h1>
         <p className="mt-3 max-w-xl text-ink-soft">
-          One repair is a single credit. Subscriptions refill each month. Shared history and branded
-          reports are stubs on the higher plans — the metering is real.
+          One repair is a single credit. Subscriptions refill each month. Higher plans unlock more
+          volume; shared history and branded reports are coming next.
         </p>
         {!hasStripe() && (
           <p className="mt-6 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm">

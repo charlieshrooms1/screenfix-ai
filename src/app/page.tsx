@@ -33,7 +33,7 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="mt-4 text-sm text-muted">
-            No account keys needed to try the local demo. Real vision needs an API key; payment needs Stripe.
+            Create a free account to try a diagnosis, then pay only when you need more credits.
           </p>
         </section>
 
