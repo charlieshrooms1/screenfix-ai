@@ -56,8 +56,9 @@ export function CaseView({ record }: { record: CaseRecord }) {
 
   if (record.status === "setup") {
     return (
-      <div className="card p-8">
-        <h1 className="text-3xl">Add a vision API key</h1>
+      <div className="card card-accent-amber p-8">
+        <p className="chip chip-amber">Setup required</p>
+        <h1 className="mt-3 text-3xl">Add a vision API key</h1>
         <p className="mt-3 text-ink-soft">
           Live diagnosis needs <span className="mono">OPENAI_API_KEY</span> or{" "}
           <span className="mono">ANTHROPIC_API_KEY</span>. Restart the dev server after setting it.
@@ -68,8 +69,8 @@ export function CaseView({ record }: { record: CaseRecord }) {
 
   if (record.status === "refused" && d) {
     return (
-      <div className="card p-8">
-        <p className="chip">Refused · credit not charged</p>
+      <div className="card card-accent-slate p-8">
+        <p className="chip chip-slate">Refused · credit not charged</p>
         <h1 className="mt-3 text-3xl">{d.title || "Out of scope"}</h1>
         <p className="mt-3 text-ink-soft">{d.safety.reason}</p>
       </div>
@@ -78,8 +79,9 @@ export function CaseView({ record }: { record: CaseRecord }) {
 
   if (!d) {
     return (
-      <div className="card p-8">
-        <h1 className="text-3xl">No diagnosis yet</h1>
+      <div className="card card-accent-indigo p-8">
+        <p className="chip chip-indigo">Incomplete</p>
+        <h1 className="mt-3 text-3xl">No diagnosis yet</h1>
         <p className="mt-3 text-ink-soft">This capture never finished. Start a new one from the dashboard.</p>
       </div>
     );
@@ -92,21 +94,21 @@ export function CaseView({ record }: { record: CaseRecord }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
       <div>
-        <p className="chip">
-          {record.demo ? "Demo diagnosis" : "Diagnosis"}
+        <p className={`chip ${d.confidence < 0.45 ? "chip-amber" : "chip-teal"}`}>
+          {record.demo ? "Demo diagnosis" : "Ready"}
           {d.confidence < 0.45 ? " · low confidence" : ""}
         </p>
         <h1 className="mt-3 text-4xl">{d.title}</h1>
         <p className="mt-3 text-ink-soft">{d.likelyCause}</p>
         <div className="mt-4 flex flex-wrap gap-2 text-sm text-muted">
-          <span className="chip">Confidence {(d.confidence * 100).toFixed(0)}%</span>
+          <span className={`chip ${d.confidence < 0.45 ? "chip-amber" : "chip-teal"}`}>Confidence {(d.confidence * 100).toFixed(0)}%</span>
           {d.osClues.map((c) => (
-            <span key={c} className="chip">
+            <span key={c} className="chip chip-indigo">
               {c}
             </span>
           ))}
           {d.appClues.map((c) => (
-            <span key={c} className="chip">
+            <span key={c} className="chip chip-slate">
               {c}
             </span>
           ))}
@@ -131,7 +133,7 @@ export function CaseView({ record }: { record: CaseRecord }) {
       </div>
 
       <div className="space-y-6">
-        <ol className="card space-y-5 p-6">
+        <ol className="card card-accent-copper space-y-5 p-6">
           {d.steps.map((s) => (
             <li key={s.n} className="flex gap-3">
               <span className="mono flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-copper text-sm text-white">

@@ -22,7 +22,7 @@ export default function ExamplesGalleryPage() {
       <main>
         <section className="hero-wash border-b border-line">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:py-18">
-            <p className="chip">Seeded case files</p>
+            <p className="chip chip-teal">Seeded case files</p>
             <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl">Example diagnoses</h1>
             <p className="mt-4 max-w-2xl text-ink-soft">
               Worked samples of what ScreenFix returns — numbered steps, marked frames, and a
@@ -50,14 +50,14 @@ export default function ExamplesGalleryPage() {
             ))}
           </div>
 
-          <div className="mt-14 card flex flex-col items-start justify-between gap-4 p-8 sm:flex-row sm:items-center">
+          <div className="mt-14 card card-accent-teal flex flex-col items-start justify-between gap-4 p-8 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-2xl">Have a stuck dialog of your own?</h2>
               <p className="mt-1 text-sm text-ink-soft">
                 Upload a screenshot and get the same style of numbered repair steps.
               </p>
             </div>
-            <Link href="/signup" className="btn btn-primary shrink-0">
+            <Link href="/signup" className="btn btn-copper shrink-0">
               Get started
             </Link>
           </div>

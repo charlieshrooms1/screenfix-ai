@@ -11,8 +11,8 @@ export default async function PricingPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-5 py-16">
-        <p className="chip">Metered diagnoses</p>
+      <main className="hero-wash mx-auto max-w-6xl px-5 py-16">
+        <p className="chip chip-copper">Metered diagnoses</p>
         <h1 className="mt-4 text-5xl">Pricing</h1>
         <p className="mt-3 max-w-xl text-ink-soft">
           One repair is a single credit. Subscriptions refill each month. Higher plans unlock more

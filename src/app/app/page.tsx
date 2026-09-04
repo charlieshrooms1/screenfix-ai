@@ -7,6 +7,14 @@ import { ManageBilling } from "@/components/ManageBilling";
 
 export const metadata = { title: "Dashboard" };
 
+function statusChip(status: string) {
+  if (status === "ready" || status === "done" || status === "complete") return "chip chip-teal";
+  if (status === "setup") return "chip chip-amber";
+  if (status === "refused") return "chip chip-slate";
+  if (status === "error" || status === "failed") return "chip chip-amber";
+  return "chip chip-indigo";
+}
+
 export default async function DashboardPage({
   searchParams,
 }: {
@@ -24,10 +32,13 @@ export default async function DashboardPage({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="chip">Workshop</p>
+          <p className="chip chip-indigo">Workshop</p>
           <h1 className="mt-3 text-4xl">Your diagnoses</h1>
           <p className="mt-2 text-ink-soft">
-            {remaining} credit{remaining === 1 ? "" : "s"} left
+            <span className={`chip ${remaining > 0 ? "chip-teal" : "chip-amber"} mr-2`}>
+              {remaining} credit{remaining === 1 ? "" : "s"}
+            </span>
+            left
             {user?.plan && user.plan !== "free" ? ` on the ${user.plan} plan` : " (demo + purchased)"}.
           </p>
         </div>
@@ -55,7 +66,7 @@ export default async function DashboardPage({
       )}
 
       {cases.length === 0 ? (
-        <div className="card mt-10 p-10 text-center">
+        <div className="card card-accent-copper mt-10 p-10 text-center">
           <h2 className="text-2xl">Nothing on the bench yet.</h2>
           <p className="mt-2 text-ink-soft">Drop a screenshot of the dialog that will not go away.</p>
           <Link href="/app/new" className="btn btn-copper mt-6">
@@ -69,12 +80,13 @@ export default async function DashboardPage({
               <Link href={`/app/cases/${c.id}`} className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-paper-2/80">
                 <div>
                   <p className="font-medium">{c.diagnosis?.title || c.question || "Untitled capture"}</p>
-                  <p className="mono text-xs text-muted">
-                    {new Date(c.createdAt).toLocaleString("en-NZ", { timeZone: "Pacific/Auckland" })} PT
-                    {c.demo ? " · demo" : ""}
-                    {c.saved ? " · saved" : c.expiresAt ? " · expires if unsaved" : ""}
-                    {" · "}
-                    {c.status}
+                  <p className="mt-1 flex flex-wrap items-center gap-2 mono text-xs text-muted">
+                    <span>
+                      {new Date(c.createdAt).toLocaleString("en-NZ", { timeZone: "Pacific/Auckland" })} PT
+                    </span>
+                    {c.demo ? <span className="chip chip-indigo">demo</span> : null}
+                    {c.saved ? <span className="chip chip-teal">saved</span> : c.expiresAt ? <span className="chip chip-amber">expires</span> : null}
+                    <span className={statusChip(c.status)}>{c.status}</span>
                   </p>
                 </div>
                 <span className="mono text-xs text-copper">Open</span>

@@ -12,7 +12,7 @@ export default async function NewCasePage() {
   const remaining = remainingCredits(user || { credits: 0, demoCredits: 0 });
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="chip">Capture</p>
+      <p className="chip chip-copper">Capture</p>
       <h1 className="mt-3 text-4xl">What broke?</h1>
       <p className="mt-2 text-ink-soft">
         PNG, JPG, WEBP, or a short MP4/WEBM. Optional question if the screen is ambiguous.

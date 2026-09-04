@@ -5,7 +5,7 @@ import { getSession } from "@/lib/auth";
 export async function SiteHeader() {
   const session = await getSession();
   return (
-    <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-copper/25 bg-paper/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
         <Link href="/" className="text-[15px]">
           <BrandMark />
@@ -21,7 +21,7 @@ export async function SiteHeader() {
             Embed
           </Link>
           {session ? (
-            <Link href="/app" className="btn btn-primary py-2 px-4 text-sm">
+            <Link href="/app" className="btn btn-copper py-2 px-4 text-sm">
               Dashboard
             </Link>
           ) : (
@@ -29,7 +29,7 @@ export async function SiteHeader() {
               <Link href="/login" className="hover:text-ink">
                 Sign in
               </Link>
-              <Link href="/signup" className="btn btn-primary py-2 px-4 text-sm">
+              <Link href="/signup" className="btn btn-copper py-2 px-4 text-sm">
                 Get started
               </Link>
             </div>

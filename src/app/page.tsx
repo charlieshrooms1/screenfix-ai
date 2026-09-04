@@ -5,9 +5,27 @@ import { PRICES } from "@/lib/config";
 import { EXAMPLES } from "@/lib/examples";
 
 const STEPS = [
-  { n: "01", t: "Capture the mess", d: "Drop a PNG/JPG/WEBP screenshot or a short MP4/WEBM of the failing screen." },
-  { n: "02", t: "We read the pixels", d: "A vision model pulls error text, UI chrome, and OS/app clues. Video is split into key frames." },
-  { n: "03", t: "You get numbered clicks", d: "Repair steps come back with boxes drawn on the frames so you know what to press." },
+  {
+    n: "01",
+    t: "Capture the mess",
+    d: "Drop a PNG/JPG/WEBP screenshot or a short MP4/WEBM of the failing screen.",
+    accent: "card-accent-teal",
+    num: "text-teal",
+  },
+  {
+    n: "02",
+    t: "We read the pixels",
+    d: "A vision model pulls error text, UI chrome, and OS/app clues. Video is split into key frames.",
+    accent: "card-accent-copper",
+    num: "text-copper",
+  },
+  {
+    n: "03",
+    t: "You get numbered clicks",
+    d: "Repair steps come back with boxes drawn on the frames so you know what to press.",
+    accent: "card-accent-indigo",
+    num: "text-indigo",
+  },
 ];
 
 export default function HomePage() {
@@ -37,11 +55,11 @@ export default function HomePage() {
           </p>
         </section>
 
-        <section className="border-y border-line bg-paper-2/50">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <div key={s.n}>
-                <p className={`mono text-xs ${i % 2 === 0 ? "text-teal" : "text-copper"}`}>{s.n}</p>
+        <section className="border-y border-line section-tint-teal">
+          <div className="mx-auto grid max-w-6xl gap-5 px-5 py-16 md:grid-cols-3">
+            {STEPS.map((s) => (
+              <div key={s.n} className={`card ${s.accent} p-5`}>
+                <p className={`mono text-xs ${s.num}`}>{s.n}</p>
                 <h2 className="mt-2 text-2xl">{s.t}</h2>
                 <p className="mt-2 text-ink-soft">{s.d}</p>
               </div>
@@ -76,54 +94,56 @@ export default function HomePage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-8">
-          <div className="card grid gap-8 p-8 md:grid-cols-2">
-            <div>
-              <p className="chip">Pricing</p>
-              <h2 className="mt-3 text-4xl">Pay per repair, or keep a monthly stack of credits.</h2>
-              <p className="mt-3 text-ink-soft">
-                Usage is metered. Uploads expire after the diagnosis unless you hit Save. No surprise
-                retainers.
-              </p>
-              <Link href="/pricing" className="btn btn-primary mt-6">
-                Full pricing
-              </Link>
+          <div className="card card-accent-indigo p-8">
+            <div className="grid gap-8 md:grid-cols-2">
+              <div>
+                <p className="chip chip-indigo">Pricing</p>
+                <h2 className="mt-3 text-4xl">Pay per repair, or keep a monthly stack of credits.</h2>
+                <p className="mt-3 text-ink-soft">
+                  Usage is metered. Uploads expire after the diagnosis unless you hit Save. No surprise
+                  retainers.
+                </p>
+                <Link href="/pricing" className="btn btn-primary mt-6">
+                  Full pricing
+                </Link>
+              </div>
+              <ul className="space-y-3">
+                {PRICES.map((p) => (
+                  <li key={p.id} className="flex items-baseline justify-between border-b border-line pb-3">
+                    <span>
+                      <span className="font-medium">{p.name}</span>
+                      <span className="ml-2 text-sm text-muted">{p.credits === 1 ? "1 diagnosis" : `${p.credits} diagnoses`}</span>
+                    </span>
+                    <span className="mono text-sm">
+                      {p.price}
+                      <span className="text-muted">{p.period === "once" ? "" : p.period}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-3">
-              {PRICES.map((p) => (
-                <li key={p.id} className="flex items-baseline justify-between border-b border-line pb-3">
-                  <span>
-                    <span className="font-medium">{p.name}</span>
-                    <span className="ml-2 text-sm text-muted">{p.credits === 1 ? "1 diagnosis" : `${p.credits} diagnoses`}</span>
-                  </span>
-                  <span className="mono text-sm">
-                    {p.price}
-                    <span className="text-muted">{p.period === "once" ? "" : p.period}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-5 py-16">
-          <p className="chip">Safety</p>
+          <p className="chip chip-slate">Safety</p>
           <h2 className="mt-3 max-w-2xl text-4xl">We refuse the wrong kind of help.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <div className="card p-5">
-              <h3 className="text-xl">In scope</h3>
+            <div className="card card-accent-teal p-5">
+              <h3 className="text-xl text-teal">In scope</h3>
               <p className="mt-2 text-sm text-ink-soft">
                 Windows errors, website failures, installers, confusing settings, “what do I click next?”
               </p>
             </div>
-            <div className="card p-5">
-              <h3 className="text-xl">Out of scope</h3>
+            <div className="card card-accent-amber p-5">
+              <h3 className="text-xl text-amber">Out of scope</h3>
               <p className="mt-2 text-sm text-ink-soft">
                 Account takeovers, identity-verification bypasses, dangerous system modifications. Refused
                 without spending a paid credit.
               </p>
             </div>
-            <div className="card p-5">
-              <h3 className="text-xl">Your uploads</h3>
+            <div className="card card-accent-slate p-5">
+              <h3 className="mono text-sm uppercase tracking-widest text-slate">Your uploads</h3>
               <p className="mt-2 text-sm text-ink-soft">
                 We use the screenshot to write the steps, then delete it unless you save the case. Skip
                 anything with a password or card on screen.
@@ -132,10 +152,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="border-t border-line bg-ink text-paper">
+        <section className="border-t border-line bg-gradient-to-br from-ink via-ink to-teal-deep text-paper">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-16 sm:flex-row sm:items-center">
             <h2 className="max-w-xl text-4xl text-paper">Stuck on a dialog? Show us the screen.</h2>
-            <Link href="/signup" className="btn bg-copper text-white hover:bg-copper-dark">
+            <Link href="/signup" className="btn btn-copper">
               Start a diagnosis
             </Link>
           </div>

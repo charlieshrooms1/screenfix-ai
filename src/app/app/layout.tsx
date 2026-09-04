@@ -17,13 +17,13 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="border-b border-line bg-paper/90">
+      <header className="border-b border-copper/25 bg-paper/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <Link href="/app">
             <BrandMark />
           </Link>
           <div className="flex items-center gap-4 text-sm">
-            <span className="chip">
+            <span className={`chip ${remaining > 0 ? "chip-teal" : "chip-amber"}`}>
               {remaining} credit{remaining === 1 ? "" : "s"}
               {user.plan !== "free" ? ` · ${user.plan}` : ""}
             </span>

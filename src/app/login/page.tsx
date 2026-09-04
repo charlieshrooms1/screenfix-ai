@@ -9,7 +9,7 @@ export default function LoginPage() {
   return (
     <>
       <SiteHeader />
-      <main className="px-5 py-16">
+      <main className="hero-wash px-5 py-16">
         <Suspense>
           <AuthForm mode="login" />
         </Suspense>

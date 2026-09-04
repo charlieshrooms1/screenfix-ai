@@ -33,8 +33,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card mx-auto w-full max-w-md p-8">
-      <p className="chip">{mode === "login" ? "Welcome back" : "Local or hosted auth"}</p>
+    <form onSubmit={onSubmit} className="card card-accent-copper mx-auto w-full max-w-md p-8">
+      <p className={`chip ${mode === "login" ? "chip-teal" : "chip-copper"}`}>
+        {mode === "login" ? "Welcome back" : "Local or hosted auth"}
+      </p>
       <h1 className="mt-4 text-3xl">{mode === "login" ? "Sign in" : "Create an account"}</h1>
       <p className="mt-2 text-sm text-ink-soft">
         {mode === "signup"
@@ -57,7 +59,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         />
       </label>
       {error && <p className="mt-4 text-sm text-danger">{error}</p>}
-      <button className="btn btn-primary mt-6 w-full" disabled={busy}>
+      <button className="btn btn-copper mt-6 w-full" disabled={busy}>
         {busy ? "Working…" : mode === "login" ? "Sign in" : "Create account"}
       </button>
       <p className="mt-4 text-center text-sm text-muted">

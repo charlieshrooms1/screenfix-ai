@@ -71,7 +71,7 @@ export function DiagnoseForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="card mt-8 p-6">
+    <form onSubmit={onSubmit} className="card card-accent-copper mt-8 p-6">
       {!hasVision && (
         <p className="mb-4 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm">
           Setup required: add <span className="mono">OPENAI_API_KEY</span> (or ANTHROPIC_API_KEY) to

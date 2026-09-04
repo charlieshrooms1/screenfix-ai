@@ -68,7 +68,7 @@ export default async function ExamplePage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ol>
-            <Link href="/signup" className="btn btn-primary mt-8 w-full">
+            <Link href="/signup" className="btn btn-copper mt-8 w-full">
               Diagnose my screenshot
             </Link>
           </aside>
