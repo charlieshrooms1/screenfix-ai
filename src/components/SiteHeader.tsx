@@ -14,7 +14,7 @@ export async function SiteHeader() {
           <Link href="/pricing" className="hidden sm:inline hover:text-ink">
             Pricing
           </Link>
-          <Link href="/examples/windows-installer-failed" className="hidden sm:inline hover:text-ink">
+          <Link href="/examples" className="hidden sm:inline hover:text-ink">
             Examples
           </Link>
           <Link href="/embed" className="hidden md:inline hover:text-ink">

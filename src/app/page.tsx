@@ -15,8 +15,8 @@ export default function HomePage() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:pt-24">
-          <p className="chip mb-6">Diagnostic repair · not a chatbot</p>
+        <section className="hero-wash mx-auto max-w-6xl px-5 pb-16 pt-16 sm:pt-24">
+          <p className="chip chip-copper mb-6">Diagnostic repair · not a chatbot</p>
           <h1 className="max-w-3xl text-5xl leading-[1.05] text-ink sm:text-7xl">
             Show me what <em className="italic text-copper">broke.</em>
           </h1>
@@ -28,7 +28,7 @@ export default function HomePage() {
             <Link href="/signup" className="btn btn-copper">
               Diagnose a screenshot
             </Link>
-            <Link href="/examples/windows-installer-failed" className="btn btn-ghost">
+            <Link href="/examples" className="btn btn-ghost">
               See a worked example
             </Link>
           </div>
@@ -39,9 +39,9 @@ export default function HomePage() {
 
         <section className="border-y border-line bg-paper-2/50">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-3">
-            {STEPS.map((s) => (
+            {STEPS.map((s, i) => (
               <div key={s.n}>
-                <p className="mono text-xs text-copper">{s.n}</p>
+                <p className={`mono text-xs ${i % 2 === 0 ? "text-teal" : "text-copper"}`}>{s.n}</p>
                 <h2 className="mt-2 text-2xl">{s.t}</h2>
                 <p className="mt-2 text-ink-soft">{s.d}</p>
               </div>
@@ -52,16 +52,20 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-5 py-16">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="chip">Case files</p>
+              <p className="chip chip-teal">Case files</p>
               <h2 className="mt-3 text-4xl">What a diagnosis looks like</h2>
             </div>
-            <Link href="/examples/chrome-wont-load" className="hidden text-sm text-teal sm:inline">
+            <Link href="/examples" className="hidden text-sm text-teal sm:inline">
               Browse all examples →
             </Link>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {EXAMPLES.map((ex) => (
-              <Link key={ex.slug} href={`/examples/${ex.slug}`} className="card p-5 hover:border-copper/50">
+              <Link
+                key={ex.slug}
+                href={`/examples/${ex.slug}`}
+                className={`card card-accent-${ex.accent} p-5 hover:border-copper/50`}
+              >
                 <p className="mono text-[11px] uppercase tracking-widest text-muted">{ex.eyebrow}</p>
                 <h3 className="mt-2 text-2xl">{ex.title}</h3>
                 <p className="mt-2 text-sm text-ink-soft">{ex.diagnosis.summary}</p>

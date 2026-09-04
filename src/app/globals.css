@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3efe6;
-  --paper-2: #e7e0d1;
+  --paper: #f5f0e6;
+  --paper-2: #ebe4d4;
   --ink: #161c19;
   --ink-soft: #3e4742;
   --muted: #6b746e;
   --line: #cfc6b6;
-  --copper: #c4622d;
+  --copper: #d06a2e;
   --copper-dark: #9a4a22;
-  --teal: #1b6b62;
-  --teal-deep: #0e3d38;
+  --teal: #1a7a6e;
+  --teal-deep: #0c3632;
+  --indigo: #3d4a7a;
+  --indigo-soft: #5c6a9a;
+  --amber: #9a6b2a;
+  --slate: #4a5560;
   --danger: #8f2d2d;
   --ok: #2f6b45;
   --warn: #a67c2a;
@@ -28,6 +32,10 @@
   --color-copper-dark: var(--copper-dark);
   --color-teal: var(--teal);
   --color-teal-deep: var(--teal-deep);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-amber: var(--amber);
+  --color-slate: var(--slate);
   --color-danger: var(--danger);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
@@ -75,6 +83,15 @@ h3,
   background-size: 28px 28px;
 }
 
+.hero-wash {
+  background-image: linear-gradient(
+    135deg,
+    var(--paper) 0%,
+    rgba(12, 54, 50, 0.04) 55%,
+    rgba(12, 54, 50, 0.06) 100%
+  );
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -101,6 +118,9 @@ h3,
   background: var(--copper);
   color: #fff8f3;
 }
+.btn-copper:hover {
+  background: var(--copper-dark);
+}
 .btn-ghost {
   background: transparent;
   color: var(--ink);
@@ -124,11 +144,58 @@ h3,
   font-family: var(--font-plex-mono), ui-monospace, monospace;
 }
 
+.chip-teal {
+  border-color: rgba(26, 122, 110, 0.35);
+  background: rgba(26, 122, 110, 0.1);
+  color: var(--teal-deep);
+}
+.chip-indigo {
+  border-color: rgba(61, 74, 122, 0.35);
+  background: rgba(61, 74, 122, 0.1);
+  color: var(--indigo);
+}
+.chip-amber {
+  border-color: rgba(154, 107, 42, 0.35);
+  background: rgba(154, 107, 42, 0.1);
+  color: var(--amber);
+}
+.chip-copper {
+  border-color: rgba(208, 106, 46, 0.35);
+  background: rgba(208, 106, 46, 0.1);
+  color: var(--copper-dark);
+}
+.chip-slate {
+  border-color: rgba(74, 85, 96, 0.35);
+  background: rgba(74, 85, 96, 0.1);
+  color: var(--slate);
+}
+
 .card {
   background: rgba(255, 252, 246, 0.86);
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow);
+}
+
+.card-accent-copper {
+  border-left: 3px solid var(--copper);
+  background: linear-gradient(90deg, rgba(208, 106, 46, 0.06), rgba(255, 252, 246, 0.86) 28%);
+}
+.card-accent-teal {
+  border-left: 3px solid var(--teal);
+  background: linear-gradient(90deg, rgba(26, 122, 110, 0.06), rgba(255, 252, 246, 0.86) 28%);
+}
+.card-accent-indigo {
+  border-left: 3px solid var(--indigo);
+  background: linear-gradient(90deg, rgba(61, 74, 122, 0.06), rgba(255, 252, 246, 0.86) 28%);
+}
+.card-accent-amber {
+  border-left: 3px solid var(--amber);
+  background: linear-gradient(90deg, rgba(154, 107, 42, 0.06), rgba(255, 252, 246, 0.86) 28%);
+}
+.card-accent-slate {
+  border-left: 3px solid var(--slate);
+  background: linear-gradient(90deg, rgba(74, 85, 96, 0.06), rgba(255, 252, 246, 0.86) 28%);
 }
 
 input,
@@ -145,7 +212,7 @@ select {
 input:focus,
 textarea:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(27, 107, 98, 0.15);
+  box-shadow: 0 0 0 3px rgba(26, 122, 110, 0.15);
 }
 
 a {
